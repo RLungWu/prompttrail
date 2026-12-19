@@ -1,0 +1,26 @@
+{
+  "dependencies": {
+    "ink": "^8.0.0",
+    "react": "^19.3.1",
+    "string-width": "^9.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2"
+  },
+  "name": "prompttrail",
+  "scripts": {
+    "focus": "node --import tsx focus/main.tsx",
+    "typecheck": "tsc --noEmit",
+    "focus:live": "node --import tsx focus/main.tsx --live",
+    "test": "node --test"
+  },
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=24.24.0"
+  },
+  "description": "A terminal workspace for Claude Code, Codex and private notes."
+}
