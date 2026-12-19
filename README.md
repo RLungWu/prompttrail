@@ -4,6 +4,10 @@ Ask Claude Code and Codex a question side by side. Write down what you think bef
 
 PromptTrail is an experimental terminal app. I built it to keep track of what changed my mind during a long conversation. **Plain text is a private note.** A recipient command sends a message. The assistants have separate conversations until you choose to share a reply.
 
+![Offline demo showing two answers, a private note and a follow-up addressed only to Claude Code](assets/timeline.png)
+
+*Offline demo with scripted replies. The note stays private while the next question goes to Claude Code.*
+
 ## Try it offline
 
 Tested on macOS with iTerm2 and Node.js 24.24. Use a terminal at least 76 columns wide and 18 rows tall. After installing dependencies, the demo runs without accounts, API keys or network access.
@@ -51,6 +55,8 @@ Start an empty draft with `/` to browse commands. Type a prefix to filter, use U
 Both reading modes format headings, bold text, inline code, lists, block quotes, fenced code and simple pipe tables. Try the offline demo to see the section headings. Markdown formatting is for display. The stored text, input and exchange preview keep their original syntax.
 
 After both sides reply, enter `/discussion Which assumptions do these answers share, and what question would test them?` to give both reviewers the same instruction. Each sees the other side’s latest reply. Check both outgoing messages before pressing Enter again to approve one round. Esc returns a custom question for editing. Bare `/discussion` uses the default critique. Offline replies remain scripted.
+
+![Discussion preview showing each destination, the question and the quoted reply before approval](assets/review.png)
 
 ### Live mode · experimental
 
