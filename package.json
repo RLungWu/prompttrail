@@ -22,5 +22,5 @@
   "engines": {
     "node": ">=24.24.0"
   },
-  "description": "A terminal workspace for Claude Code, Codex and private notes."
+  "description": "Keep track of what changed your mind while exploring questions and decisions with Claude Code and Codex in a chat-only terminal app."
 }

@@ -128,10 +128,16 @@ export function step(state: State, action: string, value = '', w = 40, h = 10): 
   return {...state, draft: edit(draft, action, clean(value))};
 }
 
-const sampleLogs = [
-    'YOU   Does Cedar require two papers a year?\n\nMOCK   A recent graduate published twice in the first year. The lab probably expects every student to do the same. I would budget six months for each paper.\n\nThat schedule assumes each study starts from scratch and takes roughly the same time.',
-    'YOU   How do I verify a publication target?\n\nMOCK   Separate the written requirement from a typical result. Ask for the handbook, then ask several students how long their first project took.\n\nCheck whether the papers involved work done before enrollment.'
-  ];
+const claim = 'Does Cedar require two papers a year?';
+const claimAnswers = [
+  'Probably. One student published twice last year. I would plan on two papers.',
+  'One student’s record tells us what happened. What does the handbook say?'
+];
+const sampleLogs = claimAnswers.map(answer => 'YOU   ' + claim + '\n\nMOCK   ' + answer);
+const claimReviews = [
+  'I was too quick to say yes. One student’s record cannot establish a lab rule.',
+  'Two papers might be a personal goal. Ask what happens if a student publishes one.'
+];
 
 const reviews = [
   'Check which observations support that conclusion. What would change it?',
@@ -161,11 +167,10 @@ export const workspace = {
   warning: '',
   exiting: false,
   review: null as number | null,
-  topics: ['Choosing an advisor', 'Reviewing a claim'],
+  topics: ['Reviewing a claim', 'Choosing an advisor'],
   index: 0,
   picker: null as number | null,
-  sessions: [start, {...start, logs: sampleLogs,
-    latest: sampleLogs.map(text => text.split('MOCK   ')[1]!)}]
+  sessions: [{...start, logs: sampleLogs, latest: claimAnswers}, start]
 };
 
 function blank(live: boolean) {
@@ -201,7 +206,8 @@ export function navigate(old: typeof workspace, action: string, value = '', w = 
     const label = custom.trim() ? 'YOU   ' + custom + '\n\n' : '';
     const logs = s.logs.map((log, i) => log + '\n\n' + label + 'FROM ' + (i ? 'Claude Code' : 'Codex') +
       '\n' + s.latest[1 - i] + replyLabel(s.live, i));
-    const updated = {...s, logs, draft: empty, linked: true, top: null, pending: s.live ? exchange(s) : reviews, latest: s.live ? ['', ''] : reviews,
+    const scripted = s.latest === claimAnswers ? claimReviews : reviews;
+    const updated = {...s, logs, draft: empty, linked: true, top: null, pending: s.live ? exchange(s) : scripted, latest: s.live ? ['', ''] : scripted,
       entries: [...s.entries, {starts}]};
     return {...old, review: null, sessions: sessions.map((session, i) => i === index ? updated : session)};
   }

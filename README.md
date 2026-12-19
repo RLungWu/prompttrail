@@ -8,13 +8,15 @@ I built it because I could always find what the assistants said, but I kept losi
 
 **Plain text is a private note.** PromptTrail keeps it out of model requests. Live mode saves notes in plaintext on your machine. The offline demo forgets them on exit.
 
-![Offline terminal demo. Two assistants disagree about a lab's publication expectations. The reader adds a note, previews a cross-review and drafts a follow-up.](assets/prompttrail.gif)
+![Offline terminal demo. Two assistants disagree about a lab's publication expectations. After a cross-review, one assistant retracts its inference. The reader returns to a note and asks where the rule is written.](assets/prompttrail.gif)
 
 *Scripted offline demo · [View still screenshots and the walkthrough](docs/usage.md#follow-the-demo)*
 
 ## Try it offline
 
-Use Node.js 24.24 or later and a terminal at least 76 columns by 18 rows. After installation the demo needs no network, accounts or API keys.
+**Experimental.** Tested on macOS with iTerm2 and Node.js 24.24. A reader also reported completing the offline walkthrough on Linux with Node.js 22. Live mode on Linux remains unverified.
+
+For the tested setup, use Node.js 24.24 or later and a terminal at least 76 columns by 18 rows. After installation the demo needs no network, accounts or API keys.
 
 ```sh
 git clone https://github.com/RLungWu/prompttrail.git
@@ -23,16 +25,17 @@ npm ci
 npm run focus
 ```
 
-Type `/chats`, press Enter and select **Reviewing a claim** to try the example above.
+The demo opens on **Reviewing a claim**. Both sides get the same question. Does one student publishing twice mean the lab requires two papers a year?
 
 | What you want to do | What to type |
 | --- | --- |
-| Keep a thought to yourself | `One student's record isn't a lab policy.` |
-| Ask both independently | `/both What should I ask students?` |
-| Follow up on one side | `/claude Give me one example.` or `/codex What am I missing?` |
-| Invite one round of cross-review | `/discussion What evidence would change your mind?` |
+| Record a private thought | `I thought two papers were required. Now I want to check the actual rule.` |
+| Ask each side to review the other | `/discussion Is one student enough evidence?` |
+| Return to your note | `/notes` |
+| Ask both independently | `/both Where is the rule written?` |
+| Follow up on one side | `/claude What would you ask the advisor?` or `/codex What am I missing?` |
 
-Review both outgoing messages before approving an exchange. Press Esc to cancel. Type `/` to browse commands or `/exit` to quit.
+Check both messages in the review preview. Press Enter to approve one round or Esc to cancel. Type `/` to browse commands or `/exit` to quit.
 
 ## Use your own accounts
 

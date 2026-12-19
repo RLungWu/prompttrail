@@ -143,7 +143,7 @@ test('discussion previews a frozen pair, excludes notes and stops after one roun
   const s = desk.sessions[0];
   assert.equal(s.entries.length, before.sessions[0].entries.length + 1);
   for (const [i, log] of s.logs.entries()) {
-    assert.ok(log.includes(start.latest[1 - i]));
+    assert.ok(log.includes(before.sessions[0].latest[1 - i]));
     assert.ok(!log.includes('secret'));
     assert.ok(log.endsWith(s.latest[i]));
   }
@@ -160,4 +160,22 @@ test('discussion waits for two finished replies in the current chat', () => {
   assert.equal(submit(desk, '/discussion').review, null);
   while (desk.sessions[desk.index].pending.some(Boolean)) desk = navigate(desk, 'tick');
   assert.equal(submit(desk, '/discussion').review, 0);
+});
+
+test('opening demo revisits the same claim and keeps the reader’s note out of both reviews', () => {
+  const submit = (desk, text) => navigate(navigate(desk, 'insert', text), 'enter');
+  const first = workspace.sessions[workspace.index];
+  assert.equal(workspace.topics[workspace.index], 'Reviewing a claim');
+  assert.equal(first.logs[0].split('\n')[0], first.logs[1].split('\n')[0]);
+  const thought = 'I want to check the actual rule.';
+  let desk = submit(submit(workspace, thought), '/discussion Is one student enough evidence?');
+  assert.equal(desk.review, 0);
+  desk = navigate(desk, 'enter');
+  while (desk.sessions[0].pending.some(Boolean)) desk = navigate(desk, 'tick');
+  desk = submit(desk, '/notes');
+  const s = desk.sessions[0];
+  assert.equal(s.noteIndex, 0);
+  assert.equal(s.notes[0], thought);
+  assert.ok(s.logs.every(log => !log.includes(thought)));
+  assert.match(s.latest[0], /too quick/);
 });

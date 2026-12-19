@@ -4,16 +4,19 @@
 
 ## Follow the demo
 
-Start `npm run focus`, enter `/chats` and open **Reviewing a claim**. The example is fictional. One assistant infers a publication target from a single graduate's experience. The other suggests checking the handbook and asking several students.
+Run `npm run focus`. The fictional **Reviewing a claim** example opens with the same question in both panes. One answer treats a student's publication record as a lab requirement. The other asks for the handbook.
 
-1. Type `One student's record isn't a lab policy.` and press Enter. The note appears across the timeline, outside both conversations.
-2. Enter `/discussion What evidence would change your mind?`. Read the outgoing text in each column. Your question appears in both, along with the other side's most recent reply. The note stays out.
-3. Press Enter to approve one round, or Esc to return to your custom question. In live mode, approval sends two real requests.
-4. Draft `/both What should I ask students?` or address just one side. Each assistant keeps its own context. No further exchange happens automatically.
+1. Enter `I thought two papers were required. Now I want to check the actual rule.` as a private note. It appears across the timeline.
+2. Enter `/discussion Is one student enough evidence?`. Each preview includes your question and the other assistant's reply. Your note stays out.
 
-Offline replies are scripted and won't adapt to the wording. For a longer example, open **Choosing an advisor** and compare section 04 in the two panes.
+![Both outgoing requests ask whether one student's experience is enough evidence. Neither includes the private note.](../assets/review.png)
 
-![Two scripted responses, a private note and a follow-up addressed to Claude Code](../assets/timeline.png)
+3. Press Enter to approve one round. The scripted Claude response revises its earlier claim. In live mode, approval sends two real requests. Esc lets you revise a custom question before sending.
+4. Enter `/notes` to revisit your thought. Draft `/both Where is the rule written?` to ask for evidence rather than an estimate.
+
+![Claude revises its claim. The reader's earlier note appears above the follow-up asking where the rule is written.](../assets/timeline.png)
+
+Offline replies are scripted. For a longer example, enter `/chats`, select **Choosing an advisor** and compare section 04 in the two panes.
 
 ## Composer
 
@@ -32,8 +35,6 @@ Start with `/` in an empty draft. Type a prefix to filter, use Up or Down to sel
 | `/exit` | Close the app and discard unsent drafts. Only live history persists. |
 
 Ctrl+N adds a line. Use Left/Right, Backspace and Delete to edit. Pasted text follows the same rules as typed text. Check the recipient and the entire draft before pressing Enter, especially when pasting a multiline question. A misspelling such as `/codex1` becomes a note.
-
-![Preview of two outgoing review requests, each labeled with its source and destination](../assets/review.png)
 
 The preview shows the full text being shared, including Markdown syntax. Earlier questions and private notes are not automatically attached. A quoted reply may repeat information you gave the original assistant.
 
